@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>flower · three.js</title>
+
     <style>
       *,
       *::before,
@@ -20,8 +22,8 @@
         overflow: hidden;
         background: #000000;
         color: #f5f2f4;
-        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
         user-select: none;
       }
@@ -33,7 +35,6 @@
         height: 100%;
       }
 
-      /* Top window-style header matching reference */
       .top-bar {
         position: fixed;
         top: 0;
@@ -45,7 +46,11 @@
         justify-content: center;
         pointer-events: none;
         z-index: 10;
-        background: linear-gradient(to bottom, rgba(12, 10, 12, 0.72), transparent);
+        background: linear-gradient(
+          to bottom,
+          rgba(12, 10, 12, 0.72),
+          transparent
+        );
       }
 
       .top-title {
@@ -55,7 +60,6 @@
         color: rgba(255, 255, 255, 0.48);
       }
 
-      /* Signature label */
       .signature {
         position: fixed;
         top: 52px;
@@ -73,7 +77,6 @@
         font-style: italic;
       }
 
-      /* Bottom unobtrusive controls */
       .controls-bar {
         position: fixed;
         bottom: 20px;
@@ -122,12 +125,14 @@
           top: 44px;
           left: 16px;
         }
+
         .ctrl-hint {
           display: none;
         }
       }
     </style>
   </head>
+
   <body>
     <div id="canvas-container"></div>
 
@@ -140,20 +145,33 @@
     </aside>
 
     <div class="controls-bar">
-      <button id="replay-btn" class="ctrl-btn" title="Replay animation (R)">Replay</button>
-      <button id="bloom-btn" class="ctrl-btn">Bud / Bloom</button>
-      <button id="orbit-btn" class="ctrl-btn">Auto-Spin: On</button>
-      <span class="ctrl-hint">Drag to orbit &middot; Scroll to zoom in</span>
+      <button id="replay-btn" class="ctrl-btn" title="Replay animation (R)">
+        Replay
+      </button>
+
+      <button id="bloom-btn" class="ctrl-btn">
+        Bud / Bloom
+      </button>
+
+      <button id="orbit-btn" class="ctrl-btn">
+        Auto-Spin: On
+      </button>
+
+      <span class="ctrl-hint">
+        Drag to orbit &middot; Scroll to zoom in
+      </span>
     </div>
 
+    <!-- Three.js CDN imports for GitHub Pages -->
     <script type="importmap">
       {
         "imports": {
-          "three": "./node_modules/three/build/three.module.js",
-          "three/addons/": "./node_modules/three/examples/jsm/"
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
         }
       }
     </script>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
