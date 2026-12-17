@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flower · three.js</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+        color: #f5f2f4;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      #canvas-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Top window-style header matching reference */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 10;
+        background: linear-gradient(to bottom, rgba(12, 10, 12, 0.72), transparent);
+      }
+
+      .top-title {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.48);
+      }
+
+      /* Signature label */
+      .signature {
+        position: fixed;
+        top: 52px;
+        left: 28px;
+        z-index: 10;
+        pointer-events: none;
+        font-size: clamp(16px, 1.8vw, 21px);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .signature .art-accent {
+        color: #e89ac0;
+        font-style: italic;
+      }
+
+      /* Bottom unobtrusive controls */
+      .controls-bar {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(18, 14, 18, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .ctrl-btn {
+        appearance: none;
+        border: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+
+      .ctrl-btn:hover {
+        background: rgba(212, 122, 166, 0.28);
+        color: #ffffff;
+      }
+
+      .ctrl-hint {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.42);
+        padding-left: 4px;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 600px) {
+        .signature {
+          top: 44px;
+          left: 16px;
+        }
+        .ctrl-hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <header class="top-bar">
+      <span class="top-title">flower &middot; three.js</span>
+    </header>
+
+    <aside class="signature">
+      From he<span class="art-accent">(art)</span> by Manuu
+    </aside>
+
+    <div class="controls-bar">
+      <button id="replay-btn" class="ctrl-btn" title="Replay animation (R)">Replay</button>
+      <button id="bloom-btn" class="ctrl-btn">Bud / Bloom</button>
+      <button id="orbit-btn" class="ctrl-btn">Auto-Spin: On</button>
+      <span class="ctrl-hint">Drag to orbit &middot; Scroll to zoom in</span>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

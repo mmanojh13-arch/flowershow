@@ -1,0 +1,14 @@
+{
+  "name": "flower-threejs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D blooming flower rendered from 22,000 instances of 'I love you' in 120 languages using Three.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}
